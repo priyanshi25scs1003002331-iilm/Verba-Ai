@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Verba — Your Words, Refined.</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+
+  <body>
+    <header class="navbar">
+      <div class="logo">Verba<span>.</span></div>
+      <p class="tagline">Your Words, Refined.</p>
+
+      <button
+        id="themeToggle"
+        class="theme-toggle"
+        aria-label="Switch to dark mode"
+      >
+        <span id="themeIcon">☾</span>
+        <span id="themeText">Dark Mode</span>
+      </button>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <p class="eyebrow">AI-POWERED WRITING ASSISTANT</p>
+        <h1>Write better. <span>Express clearly.</span></h1>
+        <p class="subtitle">
+          Improve your writing with intelligent grammar correction, rewriting
+          and personalized writing tools.
+        </p>
+      </section>
+
+      <section class="workspace">
+        <div class="editor-section">
+          <div class="section-heading">
+            <h2>Your Text</h2>
+            <button id="clearBtn" class="text-button">Clear text</button>
+          </div>
+
+          <textarea
+            id="inputText"
+            placeholder="Start writing or paste your text here..."
+            maxlength="10000"
+          ></textarea>
+
+          <div class="editor-footer">
+            <span id="wordCount">0 words</span>
+            <span id="charCount">0 / 10,000 characters</span>
+          </div>
+
+          <div class="tools-heading">
+            <h3>Choose a writing tool</h3>
+          </div>
+
+          <div class="tools-grid">
+            <button class="tool-btn active" data-action="correct">
+              Grammar Correction
+            </button>
+
+            <button class="tool-btn" data-action="rewrite">Rewrite</button>
+
+            <button class="tool-btn" data-action="tone">Change Tone</button>
+
+            <button class="tool-btn" data-action="simplify">
+              Simplify Text
+            </button>
+
+            <button class="tool-btn" data-action="analyze">
+              Writing Analysis
+            </button>
+          </div>
+
+          <div class="tone-section" id="toneSection" hidden>
+            <label for="toneSelect">Select your preferred tone</label>
+
+            <select id="toneSelect">
+              <option>Professional</option>
+              <option>Casual</option>
+              <option>Academic</option>
+              <option>Friendly</option>
+              <option>Formal</option>
+            </select>
+          </div>
+
+          <button id="processBtn" class="primary-btn">
+            Improve My Writing →
+          </button>
+        </div>
+
+        <div class="result-section">
+          <div class="section-heading">
+            <div>
+              <h2>Writing Comparison</h2>
+              <p class="result-subtitle">
+                See how Verba improves your writing.
+              </p>
+            </div>
+
+            <button id="copyBtn" class="text-button" disabled>
+              Copy result
+            </button>
+          </div>
+
+          <div class="comparison-grid">
+            <!-- Original Text -->
+            <div class="comparison-card">
+              <div class="comparison-heading">
+                <span class="comparison-dot original-dot"></span>
+                <h3>Original Text</h3>
+              </div>
+
+              <div id="originalBox" class="comparison-content">
+                <p class="placeholder-text">
+                  Your original text will appear here.
+                </p>
+              </div>
+            </div>
+
+            <!-- Improved Text -->
+            <div class="comparison-card">
+              <div class="comparison-heading">
+                <span class="comparison-dot improved-dot"></span>
+                <h3>Verba's Result</h3>
+              </div>
+
+              <div id="resultBox" class="comparison-content">
+                <div class="empty-state">
+                  <div class="empty-icon">✦</div>
+
+                  <h3>Your result will appear here</h3>
+
+                  <p>
+                    Enter your text, select a writing tool and let Verba refine
+                    your writing.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p id="statusMessage" class="status-message"></p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2026 Verba. Your Words, Refined.</p>
+    </footer>
+
+    <!-- Markdown formatting -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <!-- HTML sanitization for security -->
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+
+    <!-- Verba JavaScript -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>
